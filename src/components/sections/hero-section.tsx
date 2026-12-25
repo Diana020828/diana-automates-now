@@ -1,11 +1,18 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import dianaFace from "@/assets/diana-face.webp";
 import { Chat } from "@/components/chat";
+import { ToolBalls } from "@/components/tool-balls";
+import { Words } from "@/components/words";
 import { useLanguage } from "@/contexts/LanguageContext";
+
+const NO_TOOLS: string[] = [];
 
 export function HeroSection() {
   const { language, t } = useLanguage();
   const copy = t.diagnosis;
+  const [chosen, setChosen] = useState<string>();
+  const inUse = copy.items.find((item) => item.key === chosen)?.tools ?? NO_TOOLS;
 
   const exchanges = copy.items.map((item) => ({
     key: item.key,
@@ -23,9 +30,12 @@ export function HeroSection() {
   }));
 
   return (
-    <section className="talk">
+    <section className="talk talk--opening">
+      <ToolBalls inUse={inUse} />
       <img className="talk__face" src={dianaFace} alt={t.about.portraitAlt} width={288} height={288} />
-      <h1 className="display">{t.hero.title}</h1>
+      <h1 className="display">
+        <Words key={language}>{t.hero.title}</Words>
+      </h1>
       {/* A new conversation per language */}
       <Chat
         key={language}
@@ -39,6 +49,7 @@ export function HeroSection() {
         }
         exchanges={exchanges}
         repliesLabel={copy.title}
+        onAsk={setChosen}
       />
     </section>
   );

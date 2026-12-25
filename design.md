@@ -30,7 +30,18 @@ One violet family. The warm colors come only from the portrait and the screensho
 
 ## Motion
 
-Only as an answer to an action, 150 to 180 ms. A new message comes up from the replies; screenshots fade when they change. Nothing moves on load, on scroll or on a timer. The video plays only when asked.
+Soft and springy, like a chat. One easing, `--spring`, for everything that arrives.
+
+- **On load**, under two seconds: the headline words settle, the opening bubble grows from its tail, the replies pop and the tools spring out of the portrait (`tool-balls.tsx`).
+- **On tap**: the reply turns into the visitor's message (View Transitions in `chat.tsx`), the answers pop one by one, and the tools that answer uses turn plum and come closer. The screens of the featured case are a deck, and the chosen one comes to the front.
+- **Pointer**: the tools step aside, tiles lean up to three degrees, buttons give way.
+- **Scroll**: tiles land as they enter (CSS `view()` timelines, with no fallback: other browsers show them in place).
+
+No loops, no typing indicators and no fake delays. With `prefers-reduced-motion` everything stays in its final place.
+
+## Depth
+
+One shadow, `--lift`: long, soft and tinted with plum. It goes on what floats (tools, dock, deck, the tile under the pointer), never on every tile at once.
 
 ## Copy
 

@@ -36,6 +36,37 @@
   --radius-s: 0.9rem;
   --radius: 1.4rem;
   --radius-l: 2rem;
+
+  --lift: 0 1.5rem 2.5rem -1.5rem color-mix(in srgb, var(--plum) 45%, transparent);
+  /* A spring with one soft overshoot */
+  --spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
 }
 
 *,
@@ -160,7 +191,15 @@ input {
   border-radius: var(--radius-s);
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 150ms, color 150ms;
+  transition:
+    background-color 150ms,
+    color 150ms,
+    scale 400ms var(--spring);
+}
+
+.btn:active,
+.replies button:active {
+  scale: 0.95;
 }
 
 .btn:hover {
@@ -215,7 +254,9 @@ input {
   background: var(--plum);
   color: var(--paper);
   border-radius: calc(var(--radius-s) + 0.4rem);
-  box-shadow: 0 0 0 3px var(--paper);
+  box-shadow:
+    0 0 0 3px var(--paper),
+    var(--lift);
   transform: translateX(-50%);
 }
 
@@ -227,7 +268,10 @@ input {
   border-radius: var(--radius-s);
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 150ms, color 150ms;
+  transition:
+    background-color 150ms,
+    color 150ms,
+    translate 400ms var(--spring);
 }
 
 .dock a:hover {
@@ -288,7 +332,6 @@ input {
   padding: 0.95rem 1.3rem;
   background: var(--mist);
   border-radius: var(--radius) var(--radius) var(--radius) 0.35rem;
-  transition: opacity 180ms, transform 180ms ease-out;
 }
 
 .bubble--visitor {
@@ -300,11 +343,49 @@ input {
   outline: none;
 }
 
-/* A new message comes up from the reply that was tapped */
-@starting-style {
-  .talk__log .bubble--new {
-    opacity: 0;
-    transform: translateY(0.75rem);
+.word {
+  display: inline-block;
+}
+
+/* Tools floating around the opening. Below 84rem they would cover the conversation */
+/* Fixed height: the tools stay put while the conversation grows */
+.balls {
+  position: absolute;
+  top: 0;
+  height: 42rem;
+  z-index: -1;
+  display: none;
+}
+
+.balls span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--mist);
+  border-radius: 50%;
+  box-shadow: var(--lift);
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 250ms,
+    color 250ms;
+}
+
+.balls span[data-in-use="true"] {
+  background: var(--plum);
+  color: var(--paper);
+}
+
+.talk--opening {
+  position: relative;
+}
+
+@media (min-width: 84rem) {
+  .balls {
+    display: block;
+    width: 84rem;
+    margin-left: calc(50% - 42rem);
   }
 }
 
@@ -326,7 +407,10 @@ input {
   line-height: 1.35;
   text-align: left;
   cursor: pointer;
-  transition: background-color 150ms;
+  transition:
+    background-color 150ms,
+    scale 400ms var(--spring),
+    translate 400ms var(--spring);
 }
 
 .replies button:hover {
@@ -412,7 +496,9 @@ input {
   border-radius: var(--radius-s);
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 150ms, color 150ms;
+  transition:
+    background-color 150ms,
+    color 150ms;
 }
 
 .screens__tabs button:hover {
@@ -424,26 +510,25 @@ input {
   color: var(--paper);
 }
 
-/* Fixed ratio: the page does not move when the screen changes */
+/* The three screens are a deck: the chosen one comes to the front. The ratio is fixed, so
+   the page does not move */
 .screens__view {
+  position: relative;
   aspect-ratio: 1430 / 796;
-  overflow: hidden;
-  background: #fff;
-  border-radius: var(--radius-s);
+  margin: clamp(1.5rem, 4vw, 3.25rem) clamp(0rem, 3vw, 2.5rem) 1rem;
 }
 
 .screens__view img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: top;
-  transition: opacity 180ms;
-}
-
-@starting-style {
-  .screens__view img {
-    opacity: 0;
-  }
+  background: #fff;
+  border-radius: var(--radius-s);
+  box-shadow: var(--lift);
+  transform: translateY(calc(var(--depth) * -5.5%)) scale(calc(1 - var(--depth) * 0.07));
 }
 
 /* ── Cases page ───────────────────────────────────────────────────── */
@@ -478,14 +563,148 @@ input {
   gap: 0 1.5rem;
 }
 
+/* ── Motion ───────────────────────────────────────────────────────────
+   Soft and springy, like a chat. What plays by itself ends in under two seconds; the rest
+   answers a tap, the pointer or the scroll. */
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 0 0.7em;
+    rotate: 4deg;
+  }
+}
+
+/* A bubble grows from its tail */
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@keyframes pop-in-place {
+  from {
+    opacity: 0;
+    scale: 0.7;
+    translate: 0 1rem;
+  }
+}
+
+@keyframes dock-up {
+  from {
+    translate: 0 6rem;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0.2;
+    translate: 0 6rem;
+    scale: 0.9;
+    rotate: var(--turn, 2deg);
+  }
+}
+
+@keyframes ease-back {
+  from {
+    scale: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word {
+    animation: settle 900ms calc(var(--i) * 70ms) var(--spring) backwards;
+  }
+
+  .talk__face {
+    animation: pop 900ms var(--spring) backwards;
+  }
+
+  .bubble {
+    transform-origin: 0 100%;
+  }
+
+  .bubble--opening {
+    animation: pop 800ms 350ms var(--spring) backwards;
+  }
+
+  .bubble--new {
+    animation: pop 750ms calc(300ms + var(--i, 0) * 450ms) var(--spring) backwards;
+  }
+
+  /* The tapped reply already travels here (see chat.tsx) */
+  .bubble--visitor {
+    transform-origin: 100% 100%;
+    animation: none;
+  }
+
+  .talk--opening .replies button {
+    animation: pop-in-place 700ms calc(600ms + var(--i) * 90ms) var(--spring) backwards;
+  }
+
+  .replies button:hover {
+    translate: 0 -0.2rem;
+  }
+
+  .dock {
+    animation: dock-up 900ms 300ms var(--spring) backwards;
+  }
+
+  .dock a:hover {
+    translate: 0 -0.35rem;
+  }
+
+  .mosaic > .tile {
+    transform: perspective(75rem) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg));
+    transition:
+      transform 250ms ease-out,
+      box-shadow 250ms;
+  }
+
+  .mosaic > .tile:hover {
+    box-shadow: var(--lift);
+  }
+
+  .screens__view img {
+    transition: transform 650ms var(--spring);
+  }
+
+  .screens__view:hover img {
+    transform: translateY(calc(var(--depth) * -7.5%)) scale(calc(1 - var(--depth) * 0.07))
+      rotate(calc(var(--depth) * 1.2deg));
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .mosaic > .tile {
+      animation: land ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 20rem;
+    }
+
+    .mosaic > .tile:nth-child(even) {
+      --turn: -2deg;
+    }
+
+    .tile__photo {
+      animation: ease-back linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
   }
 }

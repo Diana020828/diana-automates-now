@@ -3,6 +3,7 @@ import dianaProfile from "@/assets/diana-profile.webp";
 import { OmwCase } from "@/components/sections/omw-case";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { VULCANO_URL } from "@/lib/links";
+import { tiltTiles } from "@/lib/tilt";
 
 const span = (columns: number) => ({ "--span": columns }) as CSSProperties;
 
@@ -20,7 +21,13 @@ export function MosaicSection() {
 
   return (
     <>
-      <section id="servicios" className="mosaic" aria-label={services.title}>
+      <section
+        id="servicios"
+        className="mosaic"
+        aria-label={services.title}
+        onPointerMove={tiltTiles}
+        onPointerLeave={tiltTiles}
+      >
         {services.list.map((service, index) => {
           const { columns, tone } = SERVICE_TILES[index];
           return (
@@ -38,7 +45,7 @@ export function MosaicSection() {
         })}
       </section>
 
-      <div className="mosaic">
+      <div className="mosaic" onPointerMove={tiltTiles} onPointerLeave={tiltTiles}>
         <OmwCase />
         <section id="sobre-mi" className="tile" style={span(5)}>
           <img className="tile__photo" src={dianaProfile} alt="" width={800} height={1000} loading="lazy" />

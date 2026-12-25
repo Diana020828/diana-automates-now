@@ -24,12 +24,19 @@ export function OmwCase() {
         ))}
       </div>
       <div className="screens__view">
-        <img
-          key={screen}
-          src={SCREENS[screen]}
-          alt={`${project.title}: ${t.featured.screens[screen]}`}
-          loading="lazy"
-        />
+        {SCREENS.map((src, index) => {
+          // 0 is the front of the deck
+          const depth = (index - screen + SCREENS.length) % SCREENS.length;
+          return (
+            <img
+              key={src}
+              src={src}
+              alt={depth === 0 ? `${project.title}: ${t.featured.screens[index]}` : ""}
+              style={{ "--depth": depth, zIndex: SCREENS.length - depth } as CSSProperties}
+              loading="lazy"
+            />
+          );
+        })}
       </div>
       <Link className="btn" to="/projects">
         {t.featured.cta}

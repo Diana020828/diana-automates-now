@@ -8,8 +8,10 @@ import adesuImage from "@/assets/adesu-website.webp";
 import cvImage from "@/assets/cv-wit-ia.webp";
 import omwImage from "@/assets/omw-appointments.webp";
 import whatsappImage from "@/assets/workflow-n8n.webp";
+import { Words } from "@/components/words";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSeo } from "@/hooks/use-seo";
+import { tiltTiles } from "@/lib/tilt";
 
 // Screenshot of each case, by the stable key of the translations. The student
 // tracker has none: its code and data belong to the client.
@@ -73,11 +75,18 @@ export function ProjectsPage() {
   return (
     <>
       <header className="page-head">
-        <h1 className="display">{t.projects.title}</h1>
+        <h1 className="display">
+          <Words>{t.projects.title}</Words>
+        </h1>
         <p className="lead">{t.projects.intro}</p>
       </header>
 
-      <section className="mosaic" aria-label={t.projects.listLabel}>
+      <section
+        className="mosaic"
+        aria-label={t.projects.listLabel}
+        onPointerMove={tiltTiles}
+        onPointerLeave={tiltTiles}
+      >
         {t.projects.items.map((project, index) => {
           const image = IMAGES[project.key];
           return (
