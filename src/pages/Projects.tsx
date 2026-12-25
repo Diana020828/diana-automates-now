@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import awardsImage from "@/assets/Awards-CFOPro.webp";
 import linkedinImage from "@/assets/Content-linkedin-I.webp";
 import postgresPoster from "@/assets/Flujo-posgress-poster.webp";
@@ -8,10 +8,8 @@ import adesuImage from "@/assets/adesu-website.webp";
 import cvImage from "@/assets/cv-wit-ia.webp";
 import omwImage from "@/assets/omw-appointments.webp";
 import whatsappImage from "@/assets/workflow-n8n.webp";
-import { Words } from "@/components/words";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSeo } from "@/hooks/use-seo";
-import { tiltTiles } from "@/lib/tilt";
 
 // Screenshot of each case, by the stable key of the translations. The student
 // tracker has none: its code and data belong to the client.
@@ -36,32 +34,36 @@ type Case = {
   linkKind?: string;
 };
 
-function CaseStudy({ project, media, wide }: { project: Case; media?: ReactNode; wide?: boolean }) {
+const TONES = ["band--plum", "", "band--mist", "band--lavender"];
+
+function CaseStudy({ project, index, media }: { project: Case; index: number; media?: ReactNode }) {
   const { t } = useLanguage();
 
   return (
-    <article id={project.key} className="tile" style={{ "--span": wide ? 12 : 6 } as CSSProperties}>
+    <article id={project.key} className={`band case ${TONES[index % TONES.length]}`}>
+      <h2 className="shout">{project.title}</h2>
       {media}
-      <h2 className="title">{project.title}</h2>
-      <p className="lead">{project.subtitle}</p>
-      <p>{project.description}</p>
-      <div>
-        <h3>{t.projects.resultsLabel}</h3>
-        <ul className="bullets">
-          {project.results.map((result) => (
-            <li key={result}>{result}</li>
-          ))}
-        </ul>
+      <div className="case__text">
+        <div className="stack">
+          <p className="lead">{project.subtitle}</p>
+          <p>{project.description}</p>
+          {project.link && (
+            <a className="link" href={project.link} target="_blank" rel="noopener noreferrer">
+              {project.linkKind === "code" ? t.projects.viewCode : t.projects.viewWebsite}
+            </a>
+          )}
+        </div>
+        <div className="stack">
+          <h3>{t.projects.resultsLabel}</h3>
+          <ul className="bullets">
+            {project.results.map((result) => (
+              <li key={result}>{result}</li>
+            ))}
+          </ul>
+          <h3>{t.projects.toolsLabel}</h3>
+          <p>{project.tools.join(", ")}</p>
+        </div>
       </div>
-      <div>
-        <h3>{t.projects.toolsLabel}</h3>
-        <p>{project.tools.join(", ")}</p>
-      </div>
-      {project.link && (
-        <a className="link" href={project.link} target="_blank" rel="noopener noreferrer">
-          {project.linkKind === "code" ? t.projects.viewCode : t.projects.viewWebsite}
-        </a>
-      )}
     </article>
   );
 }
@@ -71,49 +73,52 @@ export function ProjectsPage() {
   useSeo({ title: t.pageTitles.projects, description: t.pageDescriptions.projects });
 
   const postgres: Case = { key: "postgres", ...t.projects.postgres };
+  const cases: Case[] = [...t.projects.items, postgres];
 
   return (
     <>
-      <header className="page-head">
-        <h1 className="display">
-          <Words>{t.projects.title}</Words>
-        </h1>
+      <header className="band band--lavender cases-head">
+        <h1 className="display">{t.projects.title}</h1>
         <p className="lead">{t.projects.intro}</p>
+        <nav aria-label={t.projects.listLabel}>
+          <ul>
+            {cases.map((project) => (
+              <li key={project.key}>
+                <a className="title" href={`#${project.key}`}>
+                  {project.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </header>
-
-      <section
-        className="mosaic"
-        aria-label={t.projects.listLabel}
-        onPointerMove={tiltTiles}
-        onPointerLeave={tiltTiles}
-      >
-        {t.projects.items.map((project, index) => {
-          const image = IMAGES[project.key];
-          return (
-            <CaseStudy
-              key={project.key}
-              project={project}
-              wide={index === 0}
-              media={image && <img {...image} alt={project.title} loading={index === 0 ? "eager" : "lazy"} />}
-            />
-          );
-        })}
-        <CaseStudy
-          project={postgres}
-          media={
-            <video
-              src={postgresVideo}
-              poster={postgresPoster}
-              width={1280}
-              height={658}
-              controls
-              muted
-              playsInline
-              preload="none"
-            />
-          }
-        />
-      </section>
+      {t.projects.items.map((project, index) => {
+        const image = IMAGES[project.key];
+        return (
+          <CaseStudy
+            key={project.key}
+            project={project}
+            index={index}
+            media={image && <img {...image} alt={project.title} loading={index === 0 ? "eager" : "lazy"} />}
+          />
+        );
+      })}
+      <CaseStudy
+        project={postgres}
+        index={t.projects.items.length}
+        media={
+          <video
+            src={postgresVideo}
+            poster={postgresPoster}
+            width={1280}
+            height={658}
+            controls
+            muted
+            playsInline
+            preload="none"
+          />
+        }
+      />
     </>
   );
 }

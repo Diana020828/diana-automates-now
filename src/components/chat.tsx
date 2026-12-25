@@ -1,24 +1,21 @@
-import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
-export type Exchange = {
+type Exchange = {
   key: string;
   ask: string;
-  replies: ReactNode[];
+  reply: string;
 };
 
 type ChatProps = {
-  /** What Diana says before the visitor picks a reply */
-  opening?: ReactNode;
   exchanges: Exchange[];
   /** Accessible name of the reply buttons */
   repliesLabel: string;
-  onAsk?: (key: string) => void;
 };
 
-// The visitor taps a reply and the answer joins the conversation. Nothing is
+// The visitor taps a question and the answer joins the conversation. Nothing is
 // typed or simulated: every answer is site copy.
-export function Chat({ opening, exchanges, repliesLabel, onAsk }: ChatProps) {
+export function Chat({ exchanges, repliesLabel }: ChatProps) {
   const [asked, setAsked] = useState<string[]>([]);
   const lastAsk = useRef<HTMLParagraphElement>(null);
   const replies = useRef<HTMLDivElement>(null);
@@ -29,12 +26,9 @@ export function Chat({ opening, exchanges, repliesLabel, onAsk }: ChatProps) {
     if (asked.length > 0) lastAsk.current?.focus({ preventScroll: true });
   }, [asked]);
 
-  // The tapped reply turns into the visitor's message, and the others slide to their place
+  // The tapped question turns into the visitor's message, and the others slide to their place
   function ask(key: string, button: HTMLButtonElement) {
-    const update = () => {
-      setAsked([...asked, key]);
-      onAsk?.(key);
-    };
+    const update = () => setAsked([...asked, key]);
     if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       update();
       return;
@@ -54,19 +48,16 @@ export function Chat({ opening, exchanges, repliesLabel, onAsk }: ChatProps) {
   return (
     <>
       <div className="talk__log" role="log">
-        {opening && <div className="bubble bubble--opening">{opening}</div>}
         {asked.map((key) => {
           const exchange = exchanges.find((item) => item.key === key);
           if (!exchange) return null;
           return [
-            <p key={key} ref={lastAsk} tabIndex={-1} className="bubble bubble--visitor bubble--new">
+            <p key={key} ref={lastAsk} tabIndex={-1} className="bubble bubble--visitor">
               {exchange.ask}
             </p>,
-            ...exchange.replies.map((reply, index) => (
-              <div key={`${key}-${index}`} className="bubble bubble--new" style={{ "--i": index } as CSSProperties}>
-                {reply}
-              </div>
-            )),
+            <p key={`${key}-reply`} className="bubble bubble--reply">
+              {exchange.reply}
+            </p>,
           ];
         })}
       </div>

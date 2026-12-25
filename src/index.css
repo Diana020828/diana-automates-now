@@ -19,14 +19,15 @@
 :root {
   --paper: #faf8fd;
   --mist: #ede8f8;
-  --lavender: #bba8f2;
+  --lavender: #b39bff;
   --plum: #2a1b2e;
 
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Instrument Sans", system-ui, sans-serif;
 
-  /* The only four text sizes of the site */
-  --text-display: clamp(2.6rem, 5.6vw, 4.75rem);
+  /* Display and shout are for headlines; title, lead and base for reading */
+  --text-display: 12.4vw;
+  --text-shout: clamp(2.5rem, 6vw, 6.5rem);
   --text-title: clamp(1.65rem, 2.4vw, 2.15rem);
   --text-lead: 1.25rem;
   --text-base: 1.0625rem;
@@ -144,6 +145,7 @@ input {
 
 /* ── Type ─────────────────────────────────────────────────────────── */
 .display,
+.shout,
 .title {
   font-family: var(--font-display);
   font-weight: 400;
@@ -151,8 +153,14 @@ input {
 
 .display {
   font-size: var(--text-display);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.shout {
+  font-size: var(--text-shout);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
 }
 
 .title {
@@ -220,6 +228,9 @@ input {
 
 /* ── Top line and dock ────────────────────────────────────────────── */
 .top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -294,203 +305,369 @@ input {
   text-underline-offset: 0.35em;
 }
 
-/* ── Conversation ─────────────────────────────────────────────────── */
-.talk {
-  display: grid;
-  gap: 1.5rem;
-  width: min(100%, 47rem);
-  margin-inline: auto;
-  padding: clamp(1rem, 3vw, 2.5rem) var(--gutter) var(--section);
+/* Bands may slide in from outside the window; clip keeps position: sticky working */
+main {
+  overflow-x: clip;
 }
 
-/* The headline may be wider than the conversation */
-.talk > .display {
-  justify-self: center;
-  width: max-content;
-  max-width: min(100vw - 2 * var(--gutter), 60rem);
-  margin-inline: -10rem;
-  text-align: center;
+/* ── Full-bleed bands: each section owns the whole width and one color ── */
+.band {
+  padding: var(--section) var(--gutter);
 }
 
-.talk__face {
-  width: 6rem;
-  margin-inline: auto;
-  border-radius: 50%;
-}
-
-.talk__log {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.bubble {
-  display: grid;
-  gap: 0.75rem;
-  justify-items: start;
-  justify-self: start;
-  max-width: min(100%, 36rem);
-  padding: 0.95rem 1.3rem;
-  background: var(--mist);
-  border-radius: var(--radius) var(--radius) var(--radius) 0.35rem;
-}
-
-.bubble--visitor {
-  justify-self: end;
-  margin-top: 0.75rem;
-  background: var(--lavender);
-  border-radius: var(--radius) var(--radius) 0.35rem var(--radius);
-  font-weight: 700;
-  outline: none;
-}
-
-.word {
-  display: inline-block;
-}
-
-/* Tools floating around the opening. Below 84rem they would cover the conversation */
-/* Fixed height: the tools stay put while the conversation grows */
-.balls {
-  position: absolute;
-  top: 0;
-  height: 42rem;
-  z-index: -1;
-  display: none;
-}
-
-.balls span {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  background: var(--mist);
-  border-radius: 50%;
-  box-shadow: var(--lift);
-  font-weight: 700;
-  transform: translate(-50%, -50%);
-  transition:
-    background-color 250ms,
-    color 250ms;
-}
-
-.balls span[data-in-use="true"] {
+.band--plum {
   background: var(--plum);
   color: var(--paper);
 }
 
-.talk--opening {
-  position: relative;
-}
-
-@media (min-width: 84rem) {
-  .balls {
-    display: block;
-    width: 84rem;
-    margin-left: calc(50% - 42rem);
-  }
-}
-
-.replies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: flex-end;
-}
-
-.replies button {
-  max-width: min(100%, 36rem);
-  min-height: 3rem;
-  padding: 0.7rem 1.3rem;
-  background: var(--paper);
-  border: 2px solid var(--lavender);
-  border-radius: var(--radius);
-  font-weight: 700;
-  line-height: 1.35;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color 150ms,
-    scale 400ms var(--spring),
-    translate 400ms var(--spring);
-}
-
-.replies button:hover {
+.band--lavender {
   background: var(--lavender);
 }
 
-/* ── Mosaic ───────────────────────────────────────────────────────── */
-.mosaic {
-  display: grid;
-  gap: 1rem;
-  width: min(100%, 80rem);
-  margin-inline: auto;
-  padding: 0 clamp(0.75rem, 3vw, 2rem) var(--section);
-}
-
-.tile {
-  display: grid;
-  gap: 1.25rem;
-  align-content: start;
-  min-width: 0;
-  padding: clamp(1.35rem, 2.6vw, 2.25rem);
+.band--mist {
   background: var(--mist);
-  border-radius: var(--radius-l);
-  overflow: hidden;
 }
 
-.tile--lavender {
-  background: var(--lavender);
-}
-
-.tile--plum {
-  background: var(--plum);
-  color: var(--paper);
-}
-
-.tile--plum .btn {
+.band--plum .btn {
   background: var(--lavender);
   color: var(--plum);
 }
 
-.tile--plum .btn:hover {
+.band--plum .btn:hover {
   background: var(--paper);
 }
 
-.tile > .btn,
-.tile > .link {
-  justify-self: start;
+/* ── Opening: the pile of messages (lib/pile.ts moves them) ───────── */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  padding: 4.75rem var(--gutter) 0;
+  background: var(--lavender);
+  overflow: hidden;
+}
+
+.hero__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+
+.hero__head > * {
+  grid-row: 1;
+}
+
+.hero .display {
+  grid-column: 1 / -1;
+  font-size: min(var(--text-display), 19.5svh);
+}
+
+.hero__action {
+  z-index: 2;
+  grid-column: 2;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.hero__slot,
+.hero__face {
+  width: clamp(4.5rem, 8vw, 7.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.hero__button {
+  min-height: 4.5rem;
+  padding-inline: 2rem;
+  border: 0;
+  border-radius: var(--radius);
+  font-size: var(--text-lead);
+  cursor: pointer;
+}
+
+.hero__button:hover {
+  background: var(--paper);
+}
+
+.hero__face,
+.hero__message {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  will-change: transform;
+}
+
+.hero[data-ready] :is(.hero__face, .hero__message) {
+  visibility: visible;
+}
+
+.hero[data-holding],
+.hero[data-holding] * {
+  cursor: grabbing;
+}
+
+/* Question and answer share the cell, so the size never changes */
+.hero__message {
+  display: grid;
+  padding: 0.6em 0.95em;
+  background: var(--paper);
+  border-radius: var(--radius-l) var(--radius-l) var(--radius-l) 0.5rem;
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition:
+    background-color 300ms 250ms,
+    color 300ms 250ms;
+}
+
+.hero__message:nth-child(3n) {
+  background: var(--plum);
+  color: var(--paper);
+}
+
+.hero__message span {
+  grid-area: 1 / 1;
+  transition: opacity 200ms 250ms;
+}
+
+.hero__message span + span,
+.hero[data-answered="true"] .hero__message span:first-child {
+  opacity: 0;
+}
+
+.hero[data-answered="true"] .hero__message span + span {
+  opacity: 1;
+}
+
+.hero[data-answered="true"] .hero__message {
+  background: var(--plum);
+  color: var(--paper);
+  cursor: default;
+}
+
+.hero[data-answered="true"] .hero__face {
+  cursor: default;
+}
+
+@media (max-width: 59.99rem) {
+  .hero__head > * {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .hero__action {
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    margin-block: 1rem 0;
+  }
+
+  .hero__message {
+    font-size: var(--text-lead);
+  }
+
+  .hero__message:nth-child(n + 8) {
+    display: none;
+  }
+}
+
+/* ── Problems, in the client's words and at full voice ────────────── */
+.problems {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.problems > .title {
+  max-width: 34em;
+}
+
+.problems > .lead {
+  font-weight: 700;
+}
+
+.problem summary {
+  padding-block: 0.12em;
+  list-style: none;
+  cursor: pointer;
+  transition:
+    color 200ms,
+    translate 500ms var(--spring);
+}
+
+.problem summary::-webkit-details-marker {
+  display: none;
+}
+
+.problem__answer {
+  display: grid;
+  gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
+  padding: 1.5rem clamp(1.35rem, 4vw, 3.5rem) 2rem;
+  margin-block: 0.75rem 1.5rem;
+  background: var(--lavender);
+  border-radius: var(--radius-l) var(--radius-l) var(--radius-l) 0.35rem;
 }
 
 @media (min-width: 60rem) {
-  .mosaic {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  .mosaic > .tile {
-    grid-column: span var(--span, 6);
+  .problem__answer {
+    grid-template-columns: 1fr 1fr;
+    padding-block: 3rem;
   }
 }
 
-.tile__photo {
-  width: calc(100% + 2 * clamp(1.35rem, 2.6vw, 2.25rem));
-  max-width: none;
-  margin: calc(-1 * clamp(1.35rem, 2.6vw, 2.25rem));
-  margin-bottom: 0;
-  aspect-ratio: 5 / 4;
-  object-fit: cover;
-  object-position: 50% 30%;
+/* The others step back while one is being read or pointed at */
+.problems:has(.problem[open]) .problem:not([open]) summary:not(:hover, :focus-visible) {
+  color: color-mix(in srgb, var(--plum) 62%, var(--paper));
 }
 
-/* Screens of the featured case */
+/* ── Services: full screens stacked like cards ────────────────────── */
+.service {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+@media (min-width: 60rem) {
+  .service {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    min-height: 100svh;
+  }
+}
+
+@media (min-width: 60rem) and (min-height: 46rem) {
+  .service {
+    position: sticky;
+    top: 0;
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+  }
+}
+
+.drawing {
+  position: relative;
+  min-height: clamp(18rem, 38vw, 34rem);
+}
+
+.drawing--chat {
+  display: grid;
+  gap: 0.75rem;
+  align-content: center;
+  justify-items: start;
+}
+
+.drawing--chat p,
+.drawing--posts p {
+  max-width: 88%;
+  padding: 0.7em 1em;
+  border-radius: var(--radius-l) var(--radius-l) var(--radius-l) 0.35rem;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.drawing--chat p {
+  background: var(--paper);
+  color: var(--plum);
+}
+
+.drawing--chat p:nth-child(even) {
+  justify-self: end;
+  background: var(--lavender);
+  border-radius: var(--radius-l) var(--radius-l) 0.35rem var(--radius-l);
+}
+
+/* A crowd, and the few that match step forward */
+.drawing--people {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(0.5rem, 1.2vw, 1.1rem);
+  align-content: center;
+}
+
+.drawing--people i {
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--paper) 55%, var(--lavender));
+  border-radius: 50%;
+}
+
+.drawing--people [data-match="true"] {
+  background: var(--plum);
+  scale: 1.28;
+}
+
+/* A board whose bars rise */
+.drawing--board {
+  display: flex;
+  gap: clamp(0.5rem, 1.4vw, 1.25rem);
+  align-items: flex-end;
+  height: clamp(18rem, 38vw, 34rem);
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) 0;
+  background: var(--paper);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+}
+
+.drawing--board i {
+  flex: 1;
+  background: var(--lavender);
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+}
+
+.drawing--board i:last-child {
+  background: var(--plum);
+}
+
+.drawing--posts {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+
+.drawing--posts p {
+  width: 88%;
+  padding-block: 1.6em;
+  margin-top: -1.4rem;
+  background: var(--paper);
+  border-radius: var(--radius-l);
+  rotate: calc((var(--i) - 1) * -5deg);
+}
+
+.drawing--posts p:nth-child(2) {
+  background: var(--plum);
+  color: var(--paper);
+}
+
+/* ── Featured case ────────────────────────────────────────────────── */
+.screens {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  overflow: hidden;
+}
+
+.screens__side {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
 .screens__tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-  margin-left: -1rem;
 }
 
 .screens__tabs button {
-  min-height: 2.75rem;
-  padding-inline: 1rem;
+  min-height: 3rem;
+  padding-inline: 1.25rem;
   background: none;
   border: 0;
   border-radius: var(--radius-s);
@@ -502,20 +679,21 @@ input {
 }
 
 .screens__tabs button:hover {
-  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 16%, transparent);
 }
 
 .screens__tabs button[aria-pressed="true"] {
-  background: var(--plum);
-  color: var(--paper);
+  background: var(--lavender);
+  color: var(--plum);
 }
 
 /* The three screens are a deck: the chosen one comes to the front. The ratio is fixed, so
    the page does not move */
 .screens__view {
   position: relative;
+  width: min(100%, 84rem, 125svh);
+  margin: clamp(2rem, 6vw, 5rem) auto 2rem;
   aspect-ratio: 1430 / 796;
-  margin: clamp(1.5rem, 4vw, 3.25rem) clamp(0rem, 3vw, 2.5rem) 1rem;
 }
 
 .screens__view img {
@@ -527,66 +705,248 @@ input {
   object-position: top;
   background: #fff;
   border-radius: var(--radius-s);
-  box-shadow: var(--lift);
-  transform: translateY(calc(var(--depth) * -5.5%)) scale(calc(1 - var(--depth) * 0.07));
+  transform: translateY(calc(var(--depth) * -6%)) scale(calc(1 - var(--depth) * 0.07));
+}
+
+/* ── About ────────────────────────────────────────────────────────── */
+.about {
+  display: grid;
+}
+
+.about__photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.about__text {
+  display: grid;
+  gap: 1.75rem;
+  align-content: center;
+  max-width: 54rem;
+  padding: var(--section) var(--gutter);
+}
+
+@media (min-width: 60rem) {
+  .about {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .about__photo {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    aspect-ratio: auto;
+  }
+
+  .about__text {
+    padding-inline: clamp(3rem, 6vw, 6rem) var(--gutter);
+  }
+}
+
+/* ── Doubts, as a conversation ────────────────────────────────────── */
+.doubts {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 60rem) {
+  .doubts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    min-height: 80svh;
+  }
+}
+
+.talk {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.talk__log {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.bubble {
+  justify-self: start;
+  max-width: min(100%, 36rem);
+  padding: 0.95rem 1.3rem;
+  background: var(--paper);
+  border-radius: var(--radius) var(--radius) var(--radius) 0.35rem;
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+
+.bubble--visitor {
+  justify-self: end;
+  margin-top: 0.75rem;
+  background: var(--plum);
+  color: var(--paper);
+  border-radius: var(--radius) var(--radius) 0.35rem var(--radius);
+  outline: none;
+}
+
+.replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: flex-end;
+}
+
+.replies button {
+  max-width: min(100%, 36rem);
+  min-height: 3rem;
+  padding: 0.95rem 1.3rem;
+  background: var(--lavender);
+  border: 0;
+  border-radius: var(--radius) var(--radius) 0.35rem var(--radius);
+  font-size: var(--text-lead);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    color 150ms,
+    scale 400ms var(--spring),
+    translate 400ms var(--spring);
+}
+
+.replies button:hover {
+  background: var(--plum);
+  color: var(--paper);
+}
+
+/* ── Contact ──────────────────────────────────────────────────────── */
+.contact {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.contact .stack {
+  max-width: 40rem;
+}
+
+.contact__book {
+  display: block;
+  padding: 0.55em 0.6em 0.65em;
+  background: var(--plum);
+  color: var(--paper);
+  border-radius: var(--radius-l) var(--radius-l) 0.35rem var(--radius-l);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 200ms,
+    color 200ms,
+    scale 500ms var(--spring);
+}
+
+.contact__book:hover {
+  background: var(--paper);
+  color: var(--plum);
+}
+
+.contact__book:active {
+  scale: 0.98;
 }
 
 /* ── Cases page ───────────────────────────────────────────────────── */
 .page-head {
   display: grid;
-  gap: 1.25rem;
-  justify-items: center;
-  width: min(100%, 47rem);
-  margin-inline: auto;
-  padding: clamp(2rem, 6vw, 4.5rem) var(--gutter);
-  text-align: center;
+  gap: 1.5rem;
+  align-content: center;
+  justify-items: start;
+  min-height: 100svh;
+  padding: 6rem var(--gutter);
+  background: var(--lavender);
 }
 
-.tile > img:not(.tile__photo),
-.tile > video {
+.cases-head {
+  display: grid;
+  gap: 2rem;
+  padding-top: 5.5rem;
+}
+
+.cases-head > .display {
+  font-size: min(30vw, 50svh);
+  line-height: 0.9;
+}
+
+.cases-head > .lead {
+  max-width: 40rem;
+}
+
+@media (min-width: 60rem) {
+  .cases-head ul {
+    columns: 2;
+  }
+}
+
+.cases-head a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 0.06em;
+  transition:
+    text-decoration-color 150ms,
+    translate 400ms var(--spring);
+}
+
+.cases-head a:hover {
+  text-decoration-color: currentcolor;
+}
+
+.case {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.case > .shout {
+  max-width: 16em;
+}
+
+.case > img,
+.case > video {
   width: 100%;
+  max-height: 88svh;
+  object-fit: contain;
+  object-position: 0 0;
   border-radius: var(--radius-s);
+}
+
+.case__text {
+  display: grid;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+}
+
+@media (min-width: 60rem) {
+  .case__text {
+    grid-template-columns: 1.2fr 1fr;
+  }
 }
 
 .foot {
   display: grid;
   gap: 0.25rem;
-  justify-items: center;
-  padding: 0 var(--gutter) 7rem;
-  text-align: center;
+  padding: 3rem var(--gutter) 8rem;
+  background: var(--lavender);
 }
 
 .foot div {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0 1.5rem;
 }
 
 /* ── Motion ───────────────────────────────────────────────────────────
-   Soft and springy, like a chat. What plays by itself ends in under two seconds; the rest
-   answers a tap, the pointer or the scroll. */
-@keyframes settle {
-  from {
-    opacity: 0;
-    translate: 0 0.7em;
-    rotate: 4deg;
-  }
-}
-
-/* A bubble grows from its tail */
+   Soft and springy, like a chat. The opening has its own physics (lib/pile.ts); the rest
+   plays once when it comes into view, or answers a tap, the pointer or the scroll. */
 @keyframes pop {
   from {
     opacity: 0;
     scale: 0.5;
-  }
-}
-
-@keyframes pop-in-place {
-  from {
-    opacity: 0;
-    scale: 0.7;
-    translate: 0 1rem;
   }
 }
 
@@ -596,54 +956,16 @@ input {
   }
 }
 
-@keyframes land {
+@keyframes slide-in {
   from {
-    opacity: 0.2;
-    translate: 0 6rem;
-    scale: 0.9;
-    rotate: var(--turn, 2deg);
-  }
-}
-
-@keyframes ease-back {
-  from {
-    scale: 1.25;
+    translate: var(--from, 12vw) 0;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .word {
-    animation: settle 900ms calc(var(--i) * 70ms) var(--spring) backwards;
-  }
-
-  .talk__face {
-    animation: pop 900ms var(--spring) backwards;
-  }
-
-  .bubble {
+  .bubble--reply {
     transform-origin: 0 100%;
-  }
-
-  .bubble--opening {
-    animation: pop 800ms 350ms var(--spring) backwards;
-  }
-
-  .bubble--new {
-    animation: pop 750ms calc(300ms + var(--i, 0) * 450ms) var(--spring) backwards;
-  }
-
-  /* The tapped reply already travels here (see chat.tsx) */
-  .bubble--visitor {
-    transform-origin: 100% 100%;
-    animation: none;
-  }
-
-  .talk--opening .replies button {
-    animation: pop-in-place 700ms calc(600ms + var(--i) * 90ms) var(--spring) backwards;
-  }
-
-  .replies button:hover {
-    translate: 0 -0.2rem;
+    animation: pop 750ms 300ms var(--spring) backwards;
   }
 
   .dock {
@@ -654,41 +976,100 @@ input {
     translate: 0 -0.35rem;
   }
 
-  .mosaic > .tile {
-    transform: perspective(75rem) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg));
-    transition:
-      transform 250ms ease-out,
-      box-shadow 250ms;
+  .replies button:hover {
+    translate: 0 -0.2rem;
   }
 
-  .mosaic > .tile:hover {
-    box-shadow: var(--lift);
+  .problem summary:hover,
+  .problem[open] summary,
+  .cases-head a:hover {
+    translate: 0.25em 0;
+  }
+
+  .problem[open] .problem__answer {
+    transform-origin: 0 0;
+    animation: pop 600ms var(--spring);
+  }
+
+  .contact__book:hover {
+    scale: 1.015;
+    rotate: -0.6deg;
+  }
+
+  .drawing > * {
+    transition:
+      opacity 250ms calc(var(--i) * var(--gap, 350ms)),
+      scale 800ms calc(var(--i) * var(--gap, 350ms)) var(--spring),
+      rotate 900ms calc(var(--i) * var(--gap, 350ms)) var(--spring),
+      translate 900ms calc(var(--i) * var(--gap, 350ms)) var(--spring),
+      background-color 300ms calc(var(--i) * var(--gap, 350ms));
+  }
+
+  .drawing--chat p {
+    --gap: 650ms;
+    transform-origin: 0 100%;
+  }
+
+  .drawing--chat p:nth-child(even) {
+    transform-origin: 100% 100%;
+  }
+
+  .drawing--chat[data-seen="false"] p {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  .drawing--people[data-seen="false"] [data-match="true"] {
+    scale: 1;
+    background: color-mix(in srgb, var(--paper) 55%, var(--lavender));
+  }
+
+  .drawing--board i {
+    --gap: 110ms;
+    transform-origin: 0 100%;
+  }
+
+  .drawing--board[data-seen="false"] i {
+    scale: 1 0;
+  }
+
+  .drawing--posts[data-seen="false"] p {
+    opacity: 0;
+    rotate: 24deg;
+    translate: 30% 60%;
+  }
+
+  .screens__view {
+    perspective: 90rem;
   }
 
   .screens__view img {
+    transform: translateY(calc(var(--depth) * -6%)) scale(calc(1 - var(--depth) * 0.07))
+      rotateX(calc(var(--lean-y, 0) * -5deg)) rotateY(calc(var(--lean-x, 0) * 7deg));
     transition: transform 650ms var(--spring);
   }
 
-  .screens__view:hover img {
-    transform: translateY(calc(var(--depth) * -7.5%)) scale(calc(1 - var(--depth) * 0.07))
-      rotate(calc(var(--depth) * 1.2deg));
+  .screens:hover .screens__view img {
+    transition-duration: 350ms;
   }
 
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .mosaic > .tile {
-      animation: land ease-out backwards;
+    .problem,
+    .case > .shout {
+      animation: slide-in ease-out backwards;
       animation-timeline: view();
-      animation-range: entry 0px entry 20rem;
+      animation-range: entry 0% cover 30%;
     }
 
-    .mosaic > .tile:nth-child(even) {
-      --turn: -2deg;
+    .problem:nth-child(even) {
+      --from: -4vw;
     }
 
-    .tile__photo {
-      animation: ease-back linear backwards;
+    .screens__view {
+      animation: slide-in ease-out backwards;
       animation-timeline: view();
-      animation-range: entry 0% cover 60%;
+      animation-range: entry 0% cover 35%;
+      --from: 25vw;
     }
   }
 
@@ -706,5 +1087,10 @@ input {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* The messages are already in order: there is nothing to drop */
+  .hero__button {
+    display: none;
   }
 }

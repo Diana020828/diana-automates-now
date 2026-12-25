@@ -25,6 +25,23 @@ const es = {
   hero: {
     title: "Cada lead, con seguimiento. En automático.",
     intro: "Soy Diana Pinzon. Diseño y opero automatizaciones de marketing y ventas para que cada consulta reciba respuesta en minutos y tu equipo dedique su tiempo a conversar, no a copiar y pegar.",
+    answer: "Responder a todos",
+    drop: "Soltarlos otra vez",
+    // Sample messages: what a lead writes and the short answer it gets
+    messages: [
+      ["Hola, ¿me das precio?", "Va en camino"],
+      ["Llené el formulario el martes", "Te llamo hoy a las 3"],
+      ["¿Siguen atendiendo?", "Sí, cuéntame"],
+      ["¿Alguien me puede responder?", "Aquí estoy"],
+      ["Sigo esperando la cotización", "Ya está en tu correo"],
+      ["¿Hay cupo para el sábado?", "Sí, a las 10"],
+      ["Quiero una demo", "Elige la hora"],
+      ["Les escribí por Instagram", "Lo vi, sigamos aquí"],
+      ["¿Me pueden llamar?", "En 10 minutos"],
+      ["¿Hacen envíos?", "A todo el país"],
+      ["Me interesa, ¿cómo sigo?", "Te paso el enlace"],
+      ["¿Hola?", "¡Hola!"],
+    ],
   },
   diagnosis: {
     title: "¿Qué te está pasando?",
@@ -73,6 +90,7 @@ const es = {
         title: "Automatización de marketing y ventas",
         outcome: "Ningún lead se queda sin respuesta.",
         idealFor: "hoy respondes leads a mano, tarde o cuando alguien se acuerda.",
+        drawing: ["Hola, ¿me das precio?", "Claro. ¿Te llamo hoy o mañana?", "Mañana a las 10", "Listo, te lo recuerdo antes"] as string[],
         items: [
           "Flujos en n8n, Zapier, GoHighLevel y HubSpot",
           "Pipelines de CRM, seguimientos y recordatorios",
@@ -84,6 +102,7 @@ const es = {
         title: "Prospección y cold outreach",
         outcome: "Conversaciones con prospectos que sí encajan contigo.",
         idealFor: "tus ventas dependen de referidos y quieres un canal propio.",
+        drawing: [] as string[],
         items: [
           "Listas con Apollo y LinkedIn Sales Navigator",
           "Secuencias personalizadas con SalesHandy e Instantly",
@@ -95,6 +114,7 @@ const es = {
         title: "Software a medida: webs, tableros y herramientas internas",
         outcome: "Cuando la herramienta que necesitas no existe, la programo.",
         idealFor: "ninguna plataforma hace exactamente lo que tu operación necesita.",
+        drawing: [] as string[],
         items: [
           "Tableros en Next.js, React y TypeScript con datos en vivo",
           "Herramientas internas en Python y Django con tareas programadas en Celery",
@@ -106,6 +126,7 @@ const es = {
         title: "Contenido, copy y marca personal",
         outcome: "Mensajes que la gente lee y responde.",
         idealFor: "publicas sin estrategia, o no publicas.",
+        drawing: ["Habla de su problema, no de tu producto.", "Publicar a diario no es una estrategia.", "Nadie responde un correo que pudo ser para cualquiera."] as string[],
         items: [
           "Marca personal y posicionamiento en LinkedIn",
           "Newsletters y email marketing automatizados",
@@ -341,6 +362,22 @@ const en: typeof es = {
   hero: {
     title: "Every lead, followed up. Automatically.",
     intro: "I'm Diana Pinzon. I design and run marketing and sales automations, so every inquiry gets an answer in minutes and your team spends its time on conversations, not copy-paste.",
+    answer: "Answer them all",
+    drop: "Drop them again",
+    messages: [
+      ["Hi, how much is it?", "On its way"],
+      ["I filled in the form on Tuesday", "I'll call you today at 3"],
+      ["Are you still open?", "Yes, tell me"],
+      ["Can anyone answer me?", "I'm here"],
+      ["Still waiting for the quote", "It's in your inbox"],
+      ["Any spots left on Saturday?", "Yes, at 10"],
+      ["I'd like a demo", "Pick a time"],
+      ["I wrote to you on Instagram", "Saw it, let's go on here"],
+      ["Could you call me?", "In 10 minutes"],
+      ["Do you ship?", "Nationwide"],
+      ["I'm in, what's next?", "Here's the link"],
+      ["Hello?", "Hello!"],
+    ],
   },
   diagnosis: {
     title: "What is going on?",
@@ -389,6 +426,7 @@ const en: typeof es = {
         title: "Marketing & sales automation",
         outcome: "No lead goes unanswered.",
         idealFor: "you answer leads by hand, late, or whenever someone remembers.",
+        drawing: ["Hi, how much is it?", "Sure. Shall I call today or tomorrow?", "Tomorrow at 10", "Done, I'll remind you before"] as string[],
         items: [
           "Workflows in n8n, Zapier, GoHighLevel and HubSpot",
           "CRM pipelines, follow-ups and reminders",
@@ -400,6 +438,7 @@ const en: typeof es = {
         title: "Prospecting & cold outreach",
         outcome: "Conversations with prospects who actually fit you.",
         idealFor: "your sales depend on referrals and you want a channel of your own.",
+        drawing: [] as string[],
         items: [
           "Lists built with Apollo and LinkedIn Sales Navigator",
           "Personalized sequences with SalesHandy and Instantly",
@@ -411,6 +450,7 @@ const en: typeof es = {
         title: "Custom software: websites, dashboards and internal tools",
         outcome: "When the tool you need doesn't exist, I code it.",
         idealFor: "no platform does exactly what your operation needs.",
+        drawing: [] as string[],
         items: [
           "Dashboards in Next.js, React and TypeScript with live data",
           "Internal tools in Python and Django with scheduled Celery tasks",
@@ -422,6 +462,7 @@ const en: typeof es = {
         title: "Content, copy & personal branding",
         outcome: "Messages people read and answer.",
         idealFor: "you post without a strategy, or don't post at all.",
+        drawing: ["Talk about their problem, not your product.", "Posting every day is not a strategy.", "Nobody answers an email that could be for anyone."] as string[],
         items: [
           "Personal branding and positioning on LinkedIn",
           "Automated newsletters and email marketing",
