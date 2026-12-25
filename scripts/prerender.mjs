@@ -2,7 +2,7 @@
 //
 // Problema que resuelve: Netlify sirve el mismo `index.html` para todas las rutas y
 // los crawlers de motores de respuesta con IA (GPTBot, ClaudeBot, PerplexityBot…) no
-// ejecutan JavaScript. Sin esto, de `/services`, `/projects`, `/tools` y `/contact`
+// ejecutan JavaScript. Sin esto, de `/projects`
 // solo veían el `<title>` y el `canonical` de la portada: contenido duplicado.
 //
 // Qué hace: por cada ruta escribe un `dist/<ruta>/index.html` con su propio title,
@@ -57,21 +57,20 @@ const routes = [
     description: t.pageDescriptions.home,
     schemaType: 'ProfilePage',
     content: [
-      `<h1>${escape(`${t.hero.titleLead} ${t.hero.titleMid} ${t.hero.titleEm}`)}</h1>`,
+      `<h1>${escape(t.hero.title)}</h1>`,
       `<p>${escape(t.hero.intro)}</p>`,
-      section(`${t.problem.title} ${t.problem.titleEm}`, t.problem.items.map((item) => `${item.title}. ${item.body}`), null),
       section(
-        `${t.journey.title} ${t.journey.titleEm}`,
-        [t.journey.intro],
-        t.journey.steps.map((step) => `${step.title}: ${step.body}`),
+        t.diagnosis.title,
+        t.diagnosis.items.map((item) => `${item.problem}. ${item.today} ${item.fix} ${item.tools.join(', ')}.`),
+        null,
       ),
       ...t.services.list.map((service) =>
         section(service.title, [service.outcome, `${t.services.idealLabel} ${service.idealFor}`], service.items),
       ),
-      section(`${t.about.title} ${t.about.titleEm}`, [...t.about.paragraphs, t.about.vulcanoBody], t.about.facts),
+      section(t.about.title, [...t.about.paragraphs, t.about.vulcanoBody], t.about.facts),
       section(t.faq.title, t.faq.items.map((item) => `${item.q} ${item.a}`), null),
       section(
-        t.contact.kicker,
+        t.contact.title,
         [t.contact.body],
         [
           'Correo: dianapinzon577@gmail.com',
@@ -84,8 +83,8 @@ const routes = [
       // Real links to both CVs: without them a crawler without JavaScript
       // never discovers the PDFs.
       '<h2>Hoja de vida</h2><ul>' +
-        '<li><a href="/cv-update-esp.pdf">Diana Pinzon — hoja de vida (español, PDF)</a></li>' +
-        '<li><a href="/cv-update-eng.pdf">Diana Pinzon — resume (English, PDF)</a></li>' +
+        '<li><a href="/cv-update-esp.pdf">Hoja de vida de Diana Pinzon (español, PDF)</a></li>' +
+        '<li><a href="/cv-update-eng.pdf">Resume of Diana Pinzon (English, PDF)</a></li>' +
         '</ul>',
     ].join(''),
   },
@@ -95,7 +94,7 @@ const routes = [
     description: t.pageDescriptions.projects,
     schemaType: 'CollectionPage',
     content: [
-      `<h1>${escape(`${t.projects.title} ${t.projects.titleEm}`)}</h1>`,
+      `<h1>${escape(t.projects.title)}</h1>`,
       `<p>${escape(t.projects.intro)}</p>`,
       ...[t.projects.postgres, ...t.projects.items].map((project) =>
         section(
@@ -232,7 +231,7 @@ const buildJsonLd = (route) => {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteUrl}/` },
-            { '@type': 'ListItem', position: 2, name: route.title.split(' —')[0].split(' |')[0], item: url },
+            { '@type': 'ListItem', position: 2, name: route.title.split(' |')[0], item: url },
           ],
         };
 
@@ -299,7 +298,7 @@ const replaceMeta = (html, selector, value) => {
 // Cada ruta es una página independiente para un crawler: si la afiliación solo
 // aparece en la portada, quien lea /services o /projects no la ve.
 const affiliation =
-  '<hr><p>Diana Pinzon is a marketing automation specialist based in Tunja, ' +
+  '<p>Diana Pinzon is a marketing automation specialist based in Tunja, ' +
   'Boyacá, Colombia, working remotely worldwide, and co-founder of ' +
   '<a href="https://vulcanoservices.dev">Vulcano</a>, a software, data and ' +
   'process-automation engineering studio, together with Gabriel Castillo. ' +
@@ -333,13 +332,10 @@ const buildPage = (baseHtml, route) => {
 
   // Contenido real dentro de #root. React lo reemplaza al montar (createRoot vacía
   // el contenedor), así que no hay contenido oculto ni duplicado para el usuario.
-  // Colores tomados de los tokens del tema (no fijos): el script anti-flash de
-  // index.html ya puso la clase `dark`/`light` en <html> antes de pintar, así que
-  // este bloque hereda el tema correcto y no parpadea al montar React.
   const fallback =
     `<div id="prerendered-content" style="max-width:52rem;margin:0 auto;padding:2rem 1.25rem;` +
     `font-family:system-ui,sans-serif;line-height:1.6;` +
-    `color:hsl(var(--foreground));background:hsl(var(--background))">${route.content}${affiliation}</div>`;
+    `color:var(--plum);background:var(--cream)">${route.content}${affiliation}</div>`;
 
   if (!html.includes('<div id="root"></div>')) {
     throw new Error('No se encontró <div id="root"></div> en dist/index.html.');

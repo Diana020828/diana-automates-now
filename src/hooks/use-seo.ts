@@ -11,8 +11,8 @@ type SeoOptions = {
 
 // Actualiza el <head> en las navegaciones de cliente. El HTML servido ya viene
 // prerenderizado por ruta (scripts/prerender.mjs); esto mantiene coherentes
-// title, description, canonical y Open Graph cuando el usuario —o un crawler que
-// sí ejecuta JavaScript— navega dentro de la SPA.
+// title, description, canonical y Open Graph cuando el usuario (o un crawler que
+// sí ejecuta JavaScript) navega dentro de la SPA.
 export function useSeo({ title, description }: SeoOptions) {
   const { pathname } = useLocation();
   usePageTitle(title);
