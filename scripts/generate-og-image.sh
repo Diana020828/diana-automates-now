@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 #
 # Generates the portfolio Open Graph image (1200x630) per language from
-# assets/og/og-image.template.svg, in the "Nature distilled" system.
+# assets/og/og-image.template.svg.
 #
 #   public/og-image-es.png   (es)
 #   public/og-image-en.png   (en)
 #   public/og-image.png      (copy of the default language / fallback)
 #
-# Usage:  npm run og:generate   ·   ./scripts/generate-og-image.sh
+# Usage:  npm run og:generate   or   ./scripts/generate-og-image.sh
 # Edit the design in assets/og/og-image.template.svg and the copy below.
 #
 # Brand fonts are downloaded once into assets/og/.fonts (git-ignored) and used
@@ -28,30 +28,21 @@ DEFAULT_LOCALE="es"
 LOCALES=("es" "en")
 
 # Copy per language. "&" must be written as "&amp;" (XML).
-declare -A KICKER LINE1 LINE2 LINE3 LINE3_WIDTH STAGE1 STAGE2 STAGE3 STAGE4
-KICKER[es]="Diana Pinzon · Automatización de marketing"
-LINE1[es]="Cada lead,"
-LINE2[es]="con seguimiento."
+declare -A LINE1 LINE2 LINE3 NAME ROLE
+LINE1[es]="Cada lead, con"
+LINE2[es]="seguimiento."
 LINE3[es]="En automático."
-LINE3_WIDTH[es]="560"
-STAGE1[es]="Lead nuevo"
-STAGE2[es]="Entra al CRM"
-STAGE3[es]="Respuesta por WhatsApp"
-STAGE4[es]="Llamada agendada"
+NAME[es]="Diana Pinzon"
+ROLE[es]="Automatización de marketing y ventas"
 
-KICKER[en]="Diana Pinzon · Marketing automation"
 LINE1[en]="Every lead,"
 LINE2[en]="followed up."
 LINE3[en]="Automatically."
-LINE3_WIDTH[en]="580"
-STAGE1[en]="New lead"
-STAGE2[en]="Added to the CRM"
-STAGE3[en]="WhatsApp reply"
-STAGE4[en]="Call booked"
+NAME[en]="Diana Pinzon"
+ROLE[en]="Marketing and sales automation"
 
 FONTS=(
   "Fraunces.ttf|https://github.com/google/fonts/raw/main/ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf"
-  "Fraunces-Italic.ttf|https://github.com/google/fonts/raw/main/ofl/fraunces/Fraunces-Italic%5BSOFT,WONK,opsz,wght%5D.ttf"
   "InstrumentSans.ttf|https://github.com/google/fonts/raw/main/ofl/instrumentsans/InstrumentSans%5Bwdth,wght%5D.ttf"
 )
 
@@ -114,14 +105,16 @@ esc() {
 }
 
 template="$(cat "$TEMPLATE")"
+portrait="$(magick "$ROOT_DIR/src/assets/diana-profile.webp" png:- | base64 -w0)"
 
 for locale in "${LOCALES[@]}"; do
   svg="$template"
-  for key in KICKER LINE1 LINE2 LINE3 LINE3_WIDTH STAGE1 STAGE2 STAGE3 STAGE4; do
+  for key in LINE1 LINE2 LINE3 NAME ROLE; do
     declare -n values="$key"
     svg="${svg//@@${key}@@/$(esc "${values[$locale]}")}"
     unset -n values
   done
+  svg="${svg//@@PORTRAIT@@/$portrait}"
   printf '%s' "$svg" >"$tmpdir/og-$locale.svg"
   out="$OUT_DIR/og-image-$locale.png"
   echo "Generating og-image-$locale.png with $RENDERER ..."

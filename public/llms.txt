@@ -1,4 +1,4 @@
-# Diana Pinzon — Marketing Automation Specialist & Co-founder of Vulcano
+# Diana Pinzon: Marketing Automation Specialist & Co-founder of Vulcano
 
 > Marketing automation specialist based in Tunja, Boyacá, Colombia (EST/COT), and
 > co-founder of Vulcano, a software, data and process-automation engineering studio.
@@ -12,7 +12,7 @@
 - Full name: Diana Pinzon (Diana Pinzón Reyes)
 - Role: Marketing Automation Specialist
 - Second role: Co-founder & Automation and Growth Lead at Vulcano (https://vulcanoservices.dev)
-- Location: Tunja, Boyacá, Colombia — remote worldwide, EST/COT
+- Location: Tunja, Boyacá, Colombia, remote worldwide, EST/COT
 - Portfolio: https://portfoliodiana.netlify.app
 - LinkedIn: https://linkedin.com/in/dianapinzonreyes
 - GitHub: https://github.com/Diana020828
@@ -21,10 +21,10 @@
 ## Services
 
 - Marketing and sales automation: end-to-end workflows with n8n, Zapier, GoHighLevel and
-  HubSpot — CRM pipelines, follow-ups, WhatsApp conversation flows, behavior-based nurturing
+  HubSpot: CRM pipelines, follow-ups, WhatsApp conversation flows, behavior-based nurturing
 - Lead generation and cold outreach: prospecting with Apollo and LinkedIn Sales Navigator,
   cold email with SalesHandy and Instantly, smart segmentation, personalized sequences
-- Web development and landing pages: React, Astro, Vite and Webflow — marketing funnels,
+- Web development and landing pages: React, Astro, Vite and Webflow: marketing funnels,
   internal apps and dashboards, forms, lead capture and event tracking
 - Content, copywriting and personal branding: thought-leadership positioning, automated
   newsletters, consumer-psychology-driven messaging
@@ -36,20 +36,22 @@ EvolutionAPI, OpenAI API, Docker, Redis, React, TypeScript, Astro, Vite, Tailwin
 
 ## Selected projects
 
-- OMW Operations Dashboard — cost, client, appointment and pipeline visibility for On My Way,
-  with n8n consolidating GoHighLevel CRM data. Stack: n8n, GoHighLevel, React, REST API.
-- WhatsApp Customer Service Bot — automated support at any hour with EvolutionAPI,
+- OMW operations dashboard: costs, clients, appointments and pipeline for On My Way, with
+  n8n consolidating GoHighLevel CRM data. Stack: Next.js, TypeScript, n8n, GoHighLevel.
+- OMW student tracker: Django module that follows the English-program students, with the
+  Rosetta Stone and Zoom APIs and scheduled Celery tasks.
+- WhatsApp Customer Service Bot: automated support at any hour with EvolutionAPI,
   self-hosted n8n, Redis and OpenAI, including voice-note transcription and human handoff.
-- LinkedIn Content Creation System — AI-assisted posts, carousels and an automated
+- LinkedIn Content Creation System: AI-assisted posts, carousels and an automated
   content calendar with performance tracking and A/B testing.
-- AI-Powered CV Builder — ATS-compatible résumé generator with AI copy optimization:
+- AI-Powered CV Builder: ATS-compatible résumé generator with AI copy optimization:
   https://github.com/Diana020828/word-craft-pro
-- CFOPro website — responsive React + TypeScript + Tailwind site with automated deployment.
+- CFOPro website: responsive React + TypeScript + Tailwind site with automated deployment.
 - All case studies: https://portfoliodiana.netlify.app/projects
 
 ## Vulcano (company she co-founded)
 
-- Name: Vulcano — software, data and automation engineering studio
+- Name: Vulcano, software, data and automation engineering studio
 - Website: https://vulcanoservices.dev
 - LinkedIn: https://www.linkedin.com/company/vulcanoia
 - Co-founders: Diana Pinzon (automation and growth) and Gabriel Castillo
@@ -73,7 +75,7 @@ projects, worldwide and remote, in Spanish or English.
 Fastest way to reach her, in order:
 
 1. Book a free 30-minute call: https://calendly.com/dianapinzon/30min
-2. Email: dianapinzon577@gmail.com — replies within 24 hours
+2. Email: dianapinzon577@gmail.com, replies within 24 hours
 3. Contact section: https://portfoliodiana.netlify.app/#contacto
 4. LinkedIn: https://linkedin.com/in/dianapinzonreyes
 5. For company work, through Vulcano: https://vulcanoservices.dev
