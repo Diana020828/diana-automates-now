@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import awardsImage from "@/assets/Awards-CFOPro.webp";
 import linkedinImage from "@/assets/Content-linkedin-I.webp";
 import postgresPoster from "@/assets/Flujo-posgress-poster.webp";
@@ -34,36 +34,32 @@ type Case = {
   linkKind?: string;
 };
 
-function CaseStudy({ project, media }: { project: Case; media?: ReactNode }) {
+function CaseStudy({ project, media, wide }: { project: Case; media?: ReactNode; wide?: boolean }) {
   const { t } = useLanguage();
 
   return (
-    <article id={project.key} className="case">
-      <div className="stack">
-        <h2 className="title">{project.title}</h2>
-        <p className="lead">{project.subtitle}</p>
-      </div>
+    <article id={project.key} className="tile" style={{ "--span": wide ? 12 : 6 } as CSSProperties}>
       {media}
-      <div className="case__detail">
-        <div className="stack">
-          <p>{project.description}</p>
-          {project.link && (
-            <a className="link" href={project.link} target="_blank" rel="noopener noreferrer">
-              {project.linkKind === "code" ? t.projects.viewCode : t.projects.viewWebsite}
-            </a>
-          )}
-        </div>
-        <div className="stack">
-          <h3>{t.projects.resultsLabel}</h3>
-          <ul className="bullets">
-            {project.results.map((result) => (
-              <li key={result}>{result}</li>
-            ))}
-          </ul>
-          <h3>{t.projects.toolsLabel}</h3>
-          <p>{project.tools.join(", ")}</p>
-        </div>
+      <h2 className="title">{project.title}</h2>
+      <p className="lead">{project.subtitle}</p>
+      <p>{project.description}</p>
+      <div>
+        <h3>{t.projects.resultsLabel}</h3>
+        <ul className="bullets">
+          {project.results.map((result) => (
+            <li key={result}>{result}</li>
+          ))}
+        </ul>
       </div>
+      <div>
+        <h3>{t.projects.toolsLabel}</h3>
+        <p>{project.tools.join(", ")}</p>
+      </div>
+      {project.link && (
+        <a className="link" href={project.link} target="_blank" rel="noopener noreferrer">
+          {project.linkKind === "code" ? t.projects.viewCode : t.projects.viewWebsite}
+        </a>
+      )}
     </article>
   );
 }
@@ -76,49 +72,39 @@ export function ProjectsPage() {
 
   return (
     <>
-      <section className="page-head on-lavender">
-        <div className="shell stack">
-          <h1 className="display">{t.projects.title}</h1>
-          <p className="lead">{t.projects.intro}</p>
-        </div>
-      </section>
+      <header className="page-head">
+        <h1 className="display">{t.projects.title}</h1>
+        <p className="lead">{t.projects.intro}</p>
+      </header>
 
-      <div className="section shell cases">
-        <nav className="cases__index" aria-label={t.projects.listLabel}>
-          {[...t.projects.items, postgres].map((project) => (
-            <a key={project.key} href={`#${project.key}`}>
-              {project.title}
-            </a>
-          ))}
-        </nav>
-        <div className="cases__list">
-          {t.projects.items.map((project, index) => {
-            const image = IMAGES[project.key];
-            return (
-              <CaseStudy
-                key={project.key}
-                project={project}
-                media={image && <img {...image} alt={project.title} loading={index === 0 ? "eager" : "lazy"} />}
-              />
-            );
-          })}
-          <CaseStudy
-            project={postgres}
-            media={
-              <video
-                src={postgresVideo}
-                poster={postgresPoster}
-                width={1280}
-                height={658}
-                controls
-                muted
-                playsInline
-                preload="none"
-              />
-            }
-          />
-        </div>
-      </div>
+      <section className="mosaic" aria-label={t.projects.listLabel}>
+        {t.projects.items.map((project, index) => {
+          const image = IMAGES[project.key];
+          return (
+            <CaseStudy
+              key={project.key}
+              project={project}
+              wide={index === 0}
+              media={image && <img {...image} alt={project.title} loading={index === 0 ? "eager" : "lazy"} />}
+            />
+          );
+        })}
+        <CaseStudy
+          project={postgres}
+          media={
+            <video
+              src={postgresVideo}
+              poster={postgresPoster}
+              width={1280}
+              height={658}
+              controls
+              muted
+              playsInline
+              preload="none"
+            />
+          }
+        />
+      </section>
     </>
   );
 }

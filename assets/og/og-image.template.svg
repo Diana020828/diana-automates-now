@@ -1,17 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
   <!--
-    Open Graph template: the site's first screen (design.md). Lavender field with the
-    headline in Fraunces and the portrait on the right.
-    scripts/generate-og-image.sh replaces @@LINE1@@, @@LINE2@@, @@LINE3@@,
-    @@NAME@@, @@ROLE@@ and @@PORTRAIT@@ per locale.
+    Open Graph template: the conversation of the home page (design.md).
+    scripts/generate-og-image.sh replaces @@LINE1@@, @@LINE2@@, @@HELLO@@,
+    @@REPLY@@ and @@PORTRAIT@@ per locale.
   -->
-  <rect width="1200" height="630" fill="#bba8f2"/>
-  <g font-family="Fraunces" font-weight="700" font-size="100" letter-spacing="-3" fill="#2a1b2e">
-    <text x="56" y="150">@@LINE1@@</text>
-    <text x="56" y="250">@@LINE2@@</text>
-    <text x="56" y="350">@@LINE3@@</text>
+  <defs><clipPath id="face"><circle cx="600" cy="98" r="58"/></clipPath></defs>
+  <rect width="1200" height="630" fill="#faf8fd"/>
+  <image x="542" y="40" width="116" height="116" clip-path="url(#face)" xlink:href="data:image/png;base64,@@PORTRAIT@@"/>
+  <g font-family="Fraunces" font-weight="400" font-size="92" letter-spacing="-3" fill="#2a1b2e" text-anchor="middle">
+    <text x="600" y="254">@@LINE1@@</text>
+    <text x="600" y="350">@@LINE2@@</text>
   </g>
-  <text x="60" y="510" font-family="Instrument Sans" font-weight="700" font-size="34" fill="#2a1b2e">@@NAME@@</text>
-  <text x="60" y="556" font-family="Instrument Sans" font-size="30" fill="#2a1b2e">@@ROLE@@</text>
-  <image x="780" y="0" width="420" height="630" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/png;base64,@@PORTRAIT@@"/>
+  <path d="M110 402h604a34 34 0 0 1 34 34v26a34 34 0 0 1 -34 34h-628a8 8 0 0 1 -8 -8v-54a32 32 0 0 1 32 -32z" fill="#ede8f8"/>
+  <text x="112" y="460" font-family="Instrument Sans" font-size="32" fill="#2a1b2e">@@HELLO@@</text>
+  <path d="M716 514h372a32 32 0 0 1 32 32v54a8 8 0 0 1 -8 8h-396a34 34 0 0 1 -34 -34v-26a34 34 0 0 1 34 -34z" fill="#bba8f2"/>
+  <text x="1086" y="572" text-anchor="end" font-family="Instrument Sans" font-weight="700" font-size="32" fill="#2a1b2e">@@REPLY@@</text>
 </svg>

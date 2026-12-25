@@ -28,18 +28,16 @@ DEFAULT_LOCALE="es"
 LOCALES=("es" "en")
 
 # Copy per language. "&" must be written as "&amp;" (XML).
-declare -A LINE1 LINE2 LINE3 NAME ROLE
-LINE1[es]="Cada lead, con"
-LINE2[es]="seguimiento."
-LINE3[es]="En automático."
-NAME[es]="Diana Pinzon"
-ROLE[es]="Automatización de marketing y ventas"
+declare -A LINE1 LINE2 HELLO REPLY
+LINE1[es]="Cada lead, con seguimiento."
+LINE2[es]="En automático."
+HELLO[es]="Soy Diana Pinzon. ¿Qué te está pasando?"
+REPLY[es]="Mis leads esperan horas"
 
-LINE1[en]="Every lead,"
-LINE2[en]="followed up."
-LINE3[en]="Automatically."
-NAME[en]="Diana Pinzon"
-ROLE[en]="Marketing and sales automation"
+LINE1[en]="Every lead, followed up."
+LINE2[en]="Automatically."
+HELLO[en]="I'm Diana Pinzon. What is going on?"
+REPLY[en]="My leads wait for hours"
 
 FONTS=(
   "Fraunces.ttf|https://github.com/google/fonts/raw/main/ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf"
@@ -84,13 +82,19 @@ export XDG_DATA_HOME="$tmpdir/share"
 export XDG_CACHE_HOME="$tmpdir/cache"
 mkdir -p "$XDG_DATA_HOME/fonts" "$XDG_CACHE_HOME"
 cp "$FONT_DIR/InstrumentSans.ttf" "$XDG_DATA_HOME/fonts/"
-# Same Fraunces instance (SOFT 100, opsz 96) the site serves
-python3 - "$ROOT_DIR/public/fonts/fraunces-latin.woff2" "$XDG_DATA_HOME/fonts/Fraunces.ttf" <<'PY'
+# The same instance the site serves (SOFT 100, opsz 96); fontconfig cannot set axes
+python3 - "$FONT_DIR/Fraunces.ttf" "$XDG_DATA_HOME/fonts/Fraunces.ttf" <<'PY'
 import sys
 from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 
-font = TTFont(sys.argv[1])
-font.flavor = None
+axes = {"SOFT": 100, "opsz": 96, "WONK": 0, "wght": 400}
+font = instantiateVariableFont(TTFont(sys.argv[1]), axes)
+for record in font["name"].names:
+    if record.nameID in (1, 16):
+        record.string = "Fraunces"
+    elif record.nameID in (2, 17):
+        record.string = "Regular"
 font.save(sys.argv[2])
 PY
 fc-cache -f "$XDG_DATA_HOME/fonts" >/dev/null 2>&1 || true
@@ -114,11 +118,11 @@ esc() {
 }
 
 template="$(cat "$TEMPLATE")"
-portrait="$(magick "$ROOT_DIR/src/assets/diana-profile.webp" png:- | base64 -w0)"
+portrait="$(magick "$ROOT_DIR/src/assets/diana-face.webp" png:- | base64 -w0)"
 
 for locale in "${LOCALES[@]}"; do
   svg="$template"
-  for key in LINE1 LINE2 LINE3 NAME ROLE; do
+  for key in LINE1 LINE2 HELLO REPLY; do
     declare -n values="$key"
     svg="${svg//@@${key}@@/$(esc "${values[$locale]}")}"
     unset -n values

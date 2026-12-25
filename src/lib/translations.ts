@@ -17,9 +17,7 @@ const es = {
     services: "Servicios",
     cases: "Casos",
     about: "Sobre mí",
-    contact: "Contacto",
-    book: "Agenda una llamada",
-    menu: "Menú",
+    book: "Agenda",
     email: "Correo",
     cv: "Hoja de vida",
     label: "Navegación principal",
@@ -27,14 +25,10 @@ const es = {
   hero: {
     title: "Cada lead, con seguimiento. En automático.",
     intro: "Soy Diana Pinzon. Diseño y opero automatizaciones de marketing y ventas para que cada consulta reciba respuesta en minutos y tu equipo dedique su tiempo a conversar, no a copiar y pegar.",
-    primaryCta: "Agenda una llamada gratis",
-    secondaryCta: "Ver casos",
   },
   diagnosis: {
     title: "¿Qué te está pasando?",
-    todayLabel: "Lo que pasa hoy",
-    fixLabel: "Lo que construyo",
-    toolsLabel: "Con qué",
+    toolsLabel: "Lo hago con",
     caseLabel: "Ver un caso parecido",
     items: [
       {
@@ -73,7 +67,6 @@ const es = {
   },
   services: {
     title: "Lo que construyo para tu equipo",
-    intro: "Puedes empezar por un solo servicio. En la llamada inicial elegimos cuál.",
     idealLabel: "Ideal si",
     list: [
       {
@@ -340,9 +333,7 @@ const en: typeof es = {
     services: "Services",
     cases: "Cases",
     about: "About",
-    contact: "Contact",
-    book: "Book a call",
-    menu: "Menu",
+    book: "Book",
     email: "Email",
     cv: "Resume",
     label: "Main navigation",
@@ -350,14 +341,10 @@ const en: typeof es = {
   hero: {
     title: "Every lead, followed up. Automatically.",
     intro: "I'm Diana Pinzon. I design and run marketing and sales automations, so every inquiry gets an answer in minutes and your team spends its time on conversations, not copy-paste.",
-    primaryCta: "Book a free call",
-    secondaryCta: "See cases",
   },
   diagnosis: {
     title: "What is going on?",
-    todayLabel: "What happens today",
-    fixLabel: "What I build",
-    toolsLabel: "With",
+    toolsLabel: "I do it with",
     caseLabel: "See a similar case",
     items: [
       {
@@ -396,7 +383,6 @@ const en: typeof es = {
   },
   services: {
     title: "What I build for your team",
-    intro: "You can start with a single service. We choose it in the first call.",
     idealLabel: "Ideal if",
     list: [
       {

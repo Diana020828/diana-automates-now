@@ -1,10 +1,6 @@
-import { AboutSection } from "@/components/sections/about-section";
 import { ContactSection } from "@/components/sections/contact-section";
-import { DiagnosisSection } from "@/components/sections/diagnosis-section";
-import { FaqSection } from "@/components/sections/faq-section";
 import { HeroSection } from "@/components/sections/hero-section";
-import { OmwCase } from "@/components/sections/omw-case";
-import { ServicesSection } from "@/components/sections/services-section";
+import { MosaicSection } from "@/components/sections/mosaic-section";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSeo } from "@/hooks/use-seo";
 
@@ -15,11 +11,7 @@ const Index = () => {
   return (
     <>
       <HeroSection />
-      <DiagnosisSection />
-      <ServicesSection />
-      <OmwCase />
-      <AboutSection />
-      <FaqSection />
+      <MosaicSection />
       <ContactSection />
     </>
   );

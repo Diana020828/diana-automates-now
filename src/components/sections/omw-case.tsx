@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { Link } from "react-router-dom";
 import omwAppointments from "@/assets/omw-appointments.webp";
 import omwBilling from "@/assets/omw-billing.webp";
@@ -14,30 +14,26 @@ export function OmwCase() {
   const project = t.projects.items[0];
 
   return (
-    <section className="section on-mist">
-      <div className="shell omw">
-        <div className="split">
-          <h2 className="title">{project.title}</h2>
-          <div className="stack">
-            <p className="lead">{project.description}</p>
-            <Link className="link" to="/projects">
-              {t.featured.cta}
-            </Link>
-          </div>
-        </div>
-        <div>
-          <div className="omw__tabs" role="group" aria-label={t.featured.screensLabel}>
-            {t.featured.screens.map((name, index) => (
-              <button key={name} type="button" aria-pressed={index === screen} onClick={() => setScreen(index)}>
-                {name}
-              </button>
-            ))}
-          </div>
-          <div className="omw__screen">
-            <img key={screen} src={SCREENS[screen]} alt={`${project.title}: ${t.featured.screens[screen]}`} loading="lazy" />
-          </div>
-        </div>
+    <section className="tile" style={{ "--span": 12 } as CSSProperties}>
+      <h2 className="title">{project.title}</h2>
+      <div className="screens__tabs" role="group" aria-label={t.featured.screensLabel}>
+        {t.featured.screens.map((name, index) => (
+          <button key={name} type="button" aria-pressed={index === screen} onClick={() => setScreen(index)}>
+            {name}
+          </button>
+        ))}
       </div>
+      <div className="screens__view">
+        <img
+          key={screen}
+          src={SCREENS[screen]}
+          alt={`${project.title}: ${t.featured.screens[screen]}`}
+          loading="lazy"
+        />
+      </div>
+      <Link className="btn" to="/projects">
+        {t.featured.cta}
+      </Link>
     </section>
   );
 }

@@ -5,14 +5,12 @@ const NotFound = () => {
   const { t } = useLanguage();
 
   return (
-    <section className="page-head on-lavender">
-      <div className="shell stack">
-        <h1 className="display">{t.notFound.title}</h1>
-        <p className="lead">{t.notFound.body}</p>
-        <Link to="/" className="btn">
-          {t.notFound.cta}
-        </Link>
-      </div>
+    <section className="page-head">
+      <h1 className="display">{t.notFound.title}</h1>
+      <p className="lead">{t.notFound.body}</p>
+      <Link to="/" className="btn">
+        {t.notFound.cta}
+      </Link>
     </section>
   );
 };
