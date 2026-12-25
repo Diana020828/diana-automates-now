@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the "DP" favicon set in the "Nature distilled" style.
+"""Generate the "DP" favicon set.
 
 The initials are converted to vector paths from Fraunces (a favicon SVG cannot
 load web fonts), using the font cached by scripts/generate-og-image.sh in
@@ -26,8 +26,7 @@ FONT = ROOT / "assets" / "og" / ".fonts" / "Fraunces.ttf"
 PUBLIC = ROOT / "public"
 
 PLUM = "#2A1B2E"
-CREAM = "#F6F1E7"
-TERRACOTTA = "#D2553A"
+LAVENDER = "#BBA8F2"
 
 SIZE = 64
 CAP_HEIGHT = 23  # rendered height of the capitals inside the 64 px box
@@ -54,13 +53,12 @@ def initials_path(text: str) -> tuple[str, float]:
 
 def build_svg() -> str:
     path, width = initials_path("DP")
-    dx = (SIZE - width) / 2 - 2
+    dx = (SIZE - width) / 2
     dy = SIZE / 2 + CAP_HEIGHT / 2
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SIZE} {SIZE}">
   <title>Diana Pinzon</title>
   <rect width="{SIZE}" height="{SIZE}" rx="16" fill="{PLUM}"/>
-  <path transform="translate({dx:.2f} {dy:.2f})" d="{path}" fill="{CREAM}"/>
-  <circle cx="{dx + width + 3.5:.2f}" cy="{dy - 2.5:.2f}" r="3.5" fill="{TERRACOTTA}"/>
+  <path transform="translate({dx:.2f} {dy:.2f})" d="{path}" fill="{LAVENDER}"/>
 </svg>
 """
 

@@ -83,7 +83,16 @@ trap 'rm -rf "$tmpdir"' EXIT
 export XDG_DATA_HOME="$tmpdir/share"
 export XDG_CACHE_HOME="$tmpdir/cache"
 mkdir -p "$XDG_DATA_HOME/fonts" "$XDG_CACHE_HOME"
-cp "$FONT_DIR"/*.ttf "$XDG_DATA_HOME/fonts/"
+cp "$FONT_DIR/InstrumentSans.ttf" "$XDG_DATA_HOME/fonts/"
+# Same Fraunces instance (SOFT 100, opsz 96) the site serves
+python3 - "$ROOT_DIR/public/fonts/fraunces-latin.woff2" "$XDG_DATA_HOME/fonts/Fraunces.ttf" <<'PY'
+import sys
+from fontTools.ttLib import TTFont
+
+font = TTFont(sys.argv[1])
+font.flavor = None
+font.save(sys.argv[2])
+PY
 fc-cache -f "$XDG_DATA_HOME/fonts" >/dev/null 2>&1 || true
 
 render() {

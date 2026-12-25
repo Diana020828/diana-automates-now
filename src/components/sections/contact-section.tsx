@@ -6,7 +6,7 @@ export function ContactSection() {
   const copy = t.contact;
 
   return (
-    <section id="contacto" className="section on-clay">
+    <section id="contacto" className="section on-lavender">
       <div className="shell stack contact">
         <h2 className="display">{copy.title}</h2>
         <p className="lead">{copy.body}</p>

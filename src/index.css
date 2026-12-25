@@ -14,13 +14,13 @@
   src: url("/fonts/instrument-sans-latin.woff2") format("woff2");
 }
 
-/* Contrast: plum on cream 14.4:1, cream on clay 5.7:1, clay on cream 5.7:1.
+/* One violet family. Contrast: plum on paper 15:1, plum on lavender 7.6:1.
    Rules live in design.md. */
 :root {
-  --cream: #f6f1e7;
-  --sand: #ede4d3;
+  --paper: #faf8fd;
+  --mist: #ede8f8;
+  --lavender: #bba8f2;
   --plum: #2a1b2e;
-  --clay: #a63c24;
 
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Instrument Sans", system-ui, sans-serif;
@@ -52,7 +52,7 @@ html {
 }
 
 body {
-  background: var(--cream);
+  background: var(--paper);
   color: var(--plum);
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -100,8 +100,8 @@ input {
 }
 
 ::selection {
-  background: var(--clay);
-  color: var(--cream);
+  background: var(--lavender);
+  color: var(--plum);
 }
 
 :focus-visible {
@@ -120,18 +120,17 @@ input {
   padding-block: var(--section);
 }
 
-.on-sand {
-  background: var(--sand);
+.on-mist {
+  background: var(--mist);
 }
 
 .on-plum {
   background: var(--plum);
-  color: var(--cream);
+  color: var(--paper);
 }
 
-.on-clay {
-  background: var(--clay);
-  color: var(--cream);
+.on-lavender {
+  background: var(--lavender);
 }
 
 .display,
@@ -161,10 +160,6 @@ input {
 .strong {
   font-weight: 700;
   line-height: 1.25;
-}
-
-.accent {
-  color: var(--clay);
 }
 
 .stack {
@@ -206,7 +201,7 @@ input {
   min-height: 3.25rem;
   padding: 0.5rem 1.5rem;
   background: var(--plum);
-  color: var(--cream);
+  color: var(--paper);
   border-radius: var(--radius);
   font-weight: 700;
   text-decoration: none;
@@ -214,17 +209,12 @@ input {
 }
 
 .btn:hover {
-  background: var(--clay);
-}
-
-.on-clay .btn {
-  background: var(--cream);
+  background: var(--lavender);
   color: var(--plum);
 }
 
-.on-clay .btn:hover {
-  background: var(--plum);
-  color: var(--cream);
+.on-lavender .btn:hover {
+  background: var(--paper);
 }
 
 .link {
@@ -243,7 +233,7 @@ input {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--cream);
+  background: var(--paper);
 }
 
 .site-header__inner {
@@ -279,7 +269,7 @@ input {
 
 .site-header__links a:hover,
 .site-header__links a[aria-current] {
-  text-decoration-color: var(--clay);
+  text-decoration-color: currentcolor;
 }
 
 .site-header__actions {
@@ -323,7 +313,7 @@ input {
   inset: 100% 0 auto;
   display: grid;
   padding: 0.5rem var(--gutter) 1.5rem;
-  background: var(--cream);
+  background: var(--paper);
 }
 
 .menu__panel a {
@@ -337,7 +327,8 @@ input {
 }
 
 .menu__panel a[aria-current] {
-  color: var(--clay);
+  text-decoration: underline;
+  text-decoration-color: var(--lavender);
 }
 
 @media (min-width: 60rem) {
@@ -436,27 +427,43 @@ input {
   margin-bottom: 1.75rem;
 }
 
+.diagnosis__options {
+  position: relative;
+  margin-inline: -1.25rem;
+}
+
+/* One highlight that slides to the chosen row, so the change can be followed */
+.diagnosis__options::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4rem;
+  background: var(--lavender);
+  border-radius: var(--radius);
+  transform: translateY(calc(var(--selected) * 100%));
+  transition: transform 180ms ease-out;
+}
+
 .diagnosis__option {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 4rem;
+  height: 4rem;
   padding: 0.5rem 1.25rem;
-  margin-inline: -1.25rem;
   border-radius: var(--radius);
   font-size: var(--text-lead);
   font-weight: 700;
   line-height: 1.25;
   cursor: pointer;
-  transition: background-color 150ms;
+  transition: background-color 150ms, color 150ms;
 }
 
-.diagnosis__option:hover {
-  background: color-mix(in srgb, var(--cream) 10%, var(--plum));
+.diagnosis__option:not(:has(:checked)):hover {
+  background: color-mix(in srgb, var(--paper) 10%, transparent);
 }
 
 .diagnosis__option:has(:checked) {
-  background: var(--clay);
+  color: var(--plum);
 }
 
 .diagnosis__option:has(:focus-visible) {
@@ -530,12 +537,12 @@ input {
 }
 
 .omw__tabs button:hover {
-  background: var(--cream);
+  background: var(--paper);
 }
 
 .omw__tabs button[aria-pressed="true"] {
   background: var(--plum);
-  color: var(--cream);
+  color: var(--paper);
 }
 
 /* Fixed ratio: the page does not move when the screen changes */
@@ -551,6 +558,13 @@ input {
   height: 100%;
   object-fit: contain;
   object-position: top;
+  transition: opacity 180ms;
+}
+
+@starting-style {
+  .omw__screen img {
+    opacity: 0;
+  }
 }
 
 /* ── About ────────────────────────────────────────────────────────── */
@@ -564,7 +578,7 @@ input {
 
 .about__vulcano img {
   padding: 0.6rem;
-  background: var(--cream);
+  background: var(--paper);
   border-radius: var(--radius);
 }
 
@@ -581,7 +595,7 @@ input {
 }
 
 .faq details {
-  background: var(--cream);
+  background: var(--paper);
   border-radius: var(--radius);
 }
 
@@ -590,20 +604,21 @@ input {
   border-radius: var(--radius);
   cursor: pointer;
   list-style: none;
-  transition: color 150ms;
+  transition: background-color 150ms;
 }
 
 .faq summary::-webkit-details-marker {
   display: none;
 }
 
-.faq summary:hover {
-  color: var(--clay);
+.faq summary:hover,
+.faq details[open] summary {
+  background: var(--lavender);
 }
 
 .faq p {
   max-width: 62ch;
-  padding: 0 1.25rem 1.4rem;
+  padding: 1.1rem 1.25rem 1.4rem;
 }
 
 /* ── Cases ────────────────────────────────────────────────────────── */
@@ -626,11 +641,10 @@ input {
   line-height: 1.3;
   text-decoration-color: transparent;
   text-decoration-thickness: 2px;
-  transition: text-decoration-color 150ms, color 150ms;
+  transition: text-decoration-color 150ms;
 }
 
 .cases__index a:hover {
-  color: var(--clay);
   text-decoration-color: currentcolor;
 }
 

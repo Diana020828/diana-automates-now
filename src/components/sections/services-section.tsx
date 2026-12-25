@@ -18,7 +18,7 @@ export function ServicesSection() {
               <p>{`${copy.idealLabel} ${service.idealFor}`}</p>
             </div>
             <div className="stack">
-              <p className="lead strong accent">{service.outcome}</p>
+              <p className="lead">{service.outcome}</p>
               <ul className="bullets">
                 {service.items.map((item) => (
                   <li key={item}>{item}</li>

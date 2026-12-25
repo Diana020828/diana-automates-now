@@ -6,12 +6,12 @@ A visitor should know in one screen what Diana does, see her, and be able to boo
 
 | Token | Value | Use |
 |---|---|---|
-| `--clay` | `#a63c24` | First screen, contact, selected option |
+| `--lavender` | `#bba8f2` | First screen, contact, selected option |
 | `--plum` | `#2a1b2e` | Text, buttons, problem selector |
-| `--cream` | `#f6f1e7` | Reading background, text on clay and plum |
-| `--sand` | `#ede4d3` | Alternate reading background |
+| `--paper` | `#faf8fd` | Reading background, text on plum |
+| `--mist` | `#ede8f8` | Alternate reading background |
 
-Contrast: plum on cream 14.4:1, cream on clay 5.7:1, clay on cream 5.7:1.
+One violet family, from paper to plum. The warm colors of the page come only from the portrait and the screenshots; do not add a second accent. Contrast: plum on paper 15:1, plum on lavender 7.6:1.
 
 ## Type
 
@@ -21,13 +21,13 @@ Contrast: plum on cream 14.4:1, cream on clay 5.7:1, clay on cream 5.7:1.
 ## Layout
 
 - Full-bleed color fields separate sections. No dividers, blurred shapes, rounded labels or section kickers.
-- The first screen is a headline on clay beside the portrait.
+- The first screen is a headline on lavender beside the portrait.
 - The problem selector replaces the usual feature cards: the visitor picks a problem and reads what Diana builds for it. Panels share one grid cell, so the page does not move.
 - The cases page has a sticky index and one large screenshot per case.
 
 ## Motion
 
-Only as an answer to an action, 150 ms, opacity or color. Nothing moves on load, on scroll or on a timer. The video plays only when asked.
+Only as an answer to an action, 150 to 180 ms. The highlight of the problem selector slides to the chosen row; panels and screenshots fade. Nothing moves on load, on scroll or on a timer. The video plays only when asked.
 
 ## Copy
 

@@ -4,7 +4,7 @@ export function FaqSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="section on-sand">
+    <section className="section on-mist">
       <div className="shell split">
         <h2 className="title">{t.faq.title}</h2>
         <div className="faq">

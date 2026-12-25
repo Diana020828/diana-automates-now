@@ -5,7 +5,7 @@ const NotFound = () => {
   const { t } = useLanguage();
 
   return (
-    <section className="page-head on-clay">
+    <section className="page-head on-lavender">
       <div className="shell stack">
         <h1 className="display">{t.notFound.title}</h1>
         <p className="lead">{t.notFound.body}</p>

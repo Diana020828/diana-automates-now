@@ -76,7 +76,7 @@ export function ProjectsPage() {
 
   return (
     <>
-      <section className="page-head on-clay">
+      <section className="page-head on-lavender">
         <div className="shell stack">
           <h1 className="display">{t.projects.title}</h1>
           <p className="lead">{t.projects.intro}</p>

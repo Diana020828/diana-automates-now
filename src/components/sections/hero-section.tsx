@@ -7,7 +7,7 @@ export function HeroSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="hero on-clay">
+    <section className="hero on-lavender">
       <div className="hero__copy">
         <h1 className="display">{t.hero.title}</h1>
         <p className="lead">{t.hero.intro}</p>

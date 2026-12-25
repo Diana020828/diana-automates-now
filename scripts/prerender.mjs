@@ -335,7 +335,7 @@ const buildPage = (baseHtml, route) => {
   const fallback =
     `<div id="prerendered-content" style="max-width:52rem;margin:0 auto;padding:2rem 1.25rem;` +
     `font-family:system-ui,sans-serif;line-height:1.6;` +
-    `color:var(--plum);background:var(--cream)">${route.content}${affiliation}</div>`;
+    `color:var(--plum);background:var(--paper)">${route.content}${affiliation}</div>`;
 
   if (!html.includes('<div id="root"></div>')) {
     throw new Error('No se encontró <div id="root"></div> en dist/index.html.');

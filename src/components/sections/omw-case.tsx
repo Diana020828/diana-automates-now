@@ -14,7 +14,7 @@ export function OmwCase() {
   const project = t.projects.items[0];
 
   return (
-    <section className="section on-sand">
+    <section className="section on-mist">
       <div className="shell omw">
         <div className="split">
           <h2 className="title">{project.title}</h2>
@@ -34,7 +34,7 @@ export function OmwCase() {
             ))}
           </div>
           <div className="omw__screen">
-            <img src={SCREENS[screen]} alt={`${project.title}: ${t.featured.screens[screen]}`} loading="lazy" />
+            <img key={screen} src={SCREENS[screen]} alt={`${project.title}: ${t.featured.screens[screen]}`} loading="lazy" />
           </div>
         </div>
       </div>
